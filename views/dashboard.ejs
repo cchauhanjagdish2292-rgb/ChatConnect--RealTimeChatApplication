@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatConnect - Dashboard</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <a href="/dashboard" class="brand">
+            <span class="brand-icon">💬</span>
+            <span>Chat<span>Connect</span></span>
+        </a>
+
+        <div class="topbar-right">
+            <div class="online-status">
+                <span class="online-dot"></span>
+                Online
+            </div>
+            <div class="notification">🔔</div>
+            <a href="/logout" class="logout-button">↪ Logout</a>
+        </div>
+    </header>
+
+    <main class="dashboard-layout">
+
+        <aside class="sidebar">
+
+            <div class="profile-box">
+                <div class="profile-avatar">
+                    <span><%= userName ? userName.charAt(0).toUpperCase() : 'U' %></span>
+                    <i></i>
+                </div>
+
+                <h2><%= userName %> 👑</h2>
+                <p>ChatConnect Member</p>
+            </div>
+
+            <div class="sidebar-menu">
+                <a href="/dashboard" class="menu-link active">
+                    <span>🏠</span> Dashboard
+                </a>
+
+                <a href="/profile" class="menu-link">
+                    <span>👤</span> My Profile
+                </a>
+
+                <a href="/public-chat" class="menu-link">
+                    <span>👥</span> Public Rooms
+                </a>
+
+                <a href="/private-chat" class="menu-link">
+                    <span>💬</span> Private Chat
+                </a>
+
+                <a href="/logout" class="menu-link">
+                    <span>🚪</span> Logout
+                </a>
+            </div>
+
+            <div class="sidebar-message">
+                Stay Connected<br>
+                Always... 💜
+            </div>
+
+        </aside>
+
+        <section class="dashboard-content">
+
+            <div class="welcome-banner">
+
+                <div class="welcome-text">
+                    <span class="welcome-label">✨ YOUR CHAT SPACE</span>
+
+                    <h1>
+                        Welcome Back,<br>
+                        <span><%= userName %>!</span> 👋
+                    </h1>
+
+                    <h3>Connect • Chat • Share</h3>
+
+                    <p>Good vibes, great chats! 💜</p>
+
+                    <a href="/public-chat" class="explore-button">
+                        Explore Rooms →
+                    </a>
+                </div>
+
+                <div class="welcome-image">
+                    <img src="/images/login-girl.png" alt="Welcome to ChatConnect">
+                </div>
+
+                <div class="floating-heart heart-one">💜</div>
+                <div class="floating-heart heart-two">✨</div>
+                <div class="floating-heart heart-three">💬</div>
+
+            </div>
+
+            <div class="stats-grid">
+
+                <a href="/public-chat" class="stat-card">
+                    <div class="stat-icon purple">👥</div>
+                    <div>
+                        <h3>Public Rooms</h3>
+                        <p>Explore Rooms</p>
+                    </div>
+                    <span class="stat-arrow">→</span>
+                </a>
+
+                <a href="/private-chat" class="stat-card">
+                    <div class="stat-icon blue">💬</div>
+                    <div>
+                        <h3>Private Chats</h3>
+                        <p>Chat with Friends</p>
+                    </div>
+                    <span class="stat-arrow">→</span>
+                </a>
+
+                <a href="/public-chat" class="stat-card">
+                    <div class="stat-icon green">🟢</div>
+                    <div>
+                        <h3>Online Community</h3>
+                        <p>Meet Everyone</p>
+                    </div>
+                    <span class="stat-arrow">→</span>
+                </a>
+
+                <a href="/private-chat" class="stat-card">
+                    <div class="stat-icon pink">💌</div>
+                    <div>
+                        <h3>Messages</h3>
+                        <p>Continue Chatting</p>
+                    </div>
+                    <span class="stat-arrow">→</span>
+                </a>
+
+            </div>
+
+            <div class="dashboard-panels">
+
+                <div class="quick-panel">
+                    <h2>⚡ Quick Actions</h2>
+
+                    <a href="/public-chat" class="action-card public-action">
+                        <span class="action-icon">👥</span>
+                        <div>
+                            <h3>Join Public Chat Rooms</h3>
+                            <p>Chat with everyone</p>
+                        </div>
+                        <span class="action-arrow">➜</span>
+                    </a>
+
+                    <a href="/private-chat" class="action-card private-action">
+                        <span class="action-icon">🔒</span>
+                        <div>
+                            <h3>Start Private Chat</h3>
+                            <p>Chat with your friends</p>
+                        </div>
+                        <span class="action-arrow">➜</span>
+                    </a>
+
+                </div>
+
+                <div class="activity-panel">
+                    <div class="activity-heading">
+                        <h2>⭐ Your Chat Space</h2>
+                    </div>
+
+                    <div class="activity-item">
+                        <span class="activity-icon">💬</span>
+                        <div>
+                            <h3>Public Chat</h3>
+                            <p>Join conversations with everyone.</p>
+                        </div>
+                    </div>
+
+                    <div class="activity-item">
+                        <span class="activity-icon">💜</span>
+                        <div>
+                            <h3>Private Chat</h3>
+                            <p>Enjoy personal conversations.</p>
+                        </div>
+                    </div>
+
+                    <div class="activity-item">
+                        <span class="activity-icon">✨</span>
+                        <div>
+                            <h3>Your Profile</h3>
+                            <p>View and manage your profile.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="happy-banner">
+                <div class="happy-emoji">🚀</div>
+
+                <div>
+                    <h2>Happy Chatting!</h2>
+                    <p>You're now part of the ChatConnect community. Enjoy your time!</p>
+                </div>
+
+                <a href="/public-chat">Let's Chat →</a>
+            </div>
+
+            <footer class="dashboard-footer">
+                Made with 💜 for ChatConnect Community
+            </footer>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatConnect - Edit Profile</title>
+    <link rel="stylesheet" href="/css/edit-profile.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="/dashboard" class="logo">💬 ChatConnect</a>
+
+        <nav>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/profile">My Profile</a>
+            <a href="/logout">Logout</a>
+        </nav>
+    </header>
+
+    <main class="edit-container">
+
+        <section class="edit-heading">
+            <span>💜 YOUR PERSONAL SPACE</span>
+            <h1>Edit <strong>Profile</strong></h1>
+            <p>Update your personal information.</p>
+        </section>
+
+        <section class="edit-card">
+
+            <div class="edit-icon">👤</div>
+
+            <h2>Personal Information</h2>
+            <p class="subtitle">Keep your profile details up to date.</p>
+
+            <form action="/edit-profile" method="POST">
+
+                <label>Full Name</label>
+                <input
+                    type="text"
+                    name="name"
+                    value="<%= userName %>"
+                    placeholder="Enter your full name"
+                    required
+                >
+
+                <label>Email Address</label>
+                <input
+                    type="email"
+                    name="email"
+                    value="<%= userEmail %>"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <button type="submit">💾 Save Changes</button>
+
+            </form>
+
+            <a href="/profile" class="cancel-link">← Cancel and Go Back</a>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

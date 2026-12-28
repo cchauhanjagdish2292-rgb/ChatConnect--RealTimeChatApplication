@@ -1,0 +1,230 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f4edff, #e5d5ff, #f9f5ff);
+    color: #625879;
+}
+
+/* Navbar */
+
+.navbar {
+    width: 90%;
+    margin: 22px auto;
+    padding: 18px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(15px);
+    border-radius: 50px;
+    box-shadow: 0 8px 30px rgba(75, 35, 150, 0.10);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    color: #6829d9;
+    text-decoration: none;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 28px;
+}
+
+.navbar nav a {
+    text-decoration: none;
+    color: #625879;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.navbar nav a:hover {
+    color: #803be2;
+}
+
+/* Main Container */
+
+.edit-container {
+    width: 90%;
+    max-width: 650px;
+    margin: 55px auto;
+}
+
+/* Heading */
+
+.edit-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.edit-heading span {
+    display: inline-block;
+    background: white;
+    color: #803be2;
+    padding: 9px 20px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.edit-heading h1 {
+    font-size: 40px;
+    color: #39215f;
+    margin: 15px 0 8px;
+}
+
+.edit-heading h1 strong {
+    color: #803be2;
+}
+
+.edit-heading p {
+    color: #817493;
+    font-size: 15px;
+}
+
+/* Edit Card */
+
+.edit-card {
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(20px);
+    padding: 40px 45px;
+    border-radius: 28px;
+    text-align: center;
+    box-shadow: 0 15px 50px rgba(87, 45, 150, 0.13);
+    border: 1px solid white;
+}
+
+.edit-icon {
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #eadbff, #c49aff);
+    font-size: 40px;
+    box-shadow: 0 8px 22px rgba(104, 41, 217, 0.15);
+}
+
+.edit-card h2 {
+    color: #39215f;
+    font-size: 25px;
+}
+
+.subtitle {
+    color: #9a85b5;
+    font-size: 14px;
+    margin: 8px 0 28px;
+}
+
+/* Form */
+
+.edit-card form {
+    text-align: left;
+}
+
+.edit-card label {
+    display: block;
+    color: #625879;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 9px;
+    margin-top: 20px;
+}
+
+.edit-card input {
+    width: 100%;
+    padding: 15px 17px;
+    border: 1px solid #e8dcf8;
+    border-radius: 13px;
+    background: #faf7ff;
+    outline: none;
+    color: #51416b;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.edit-card input:focus {
+    border-color: #a66af5;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(166, 106, 245, 0.12);
+}
+
+/* Save Button */
+
+.edit-card button {
+    width: 100%;
+    margin-top: 30px;
+    padding: 15px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #a66af5, #803be2, #6829d9);
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(104, 41, 217, 0.22);
+    transition: 0.3s;
+}
+
+.edit-card button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(104, 41, 217, 0.30);
+}
+
+/* Cancel Link */
+
+.cancel-link {
+    display: inline-block;
+    margin-top: 25px;
+    color: #803be2;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.cancel-link:hover {
+    color: #6829d9;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+    .navbar {
+        width: 94%;
+        padding: 18px;
+        flex-direction: column;
+        gap: 15px;
+        border-radius: 25px;
+    }
+
+    .navbar nav {
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .edit-container {
+        width: 94%;
+        margin-top: 35px;
+    }
+
+    .edit-card {
+        padding: 30px 22px;
+    }
+
+    .edit-heading h1 {
+        font-size: 34px;
+    }
+}

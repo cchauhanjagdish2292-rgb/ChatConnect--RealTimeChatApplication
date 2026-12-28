@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatConnect - My Profile</title>
+    <link rel="stylesheet" href="/css/profile.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <header class="navbar">
+        <a href="/dashboard" class="logo">
+            <span class="logo-icon">💬</span>
+            <span>ChatConnect</span>
+        </a>
+
+        <nav>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/public-chat">Public Rooms</a>
+            <a href="/private-chat">Private Chat</a>
+            <a href="/profile" class="active">My Profile</a>
+            <a href="/logout" class="logout-link">Logout ↗</a>
+        </nav>
+    </header>
+
+    <main class="profile-container">
+
+        <section class="welcome-banner">
+            <div class="banner-content">
+                <span class="banner-tag">✦ YOUR PERSONAL SPACE</span>
+                <h1>My <span>Profile</span></h1>
+                <p>Your identity, your connections, your happy place.</p>
+
+                <div class="banner-bottom">
+                    <span class="online-dot"></span>
+                    Welcome back, <strong><%= userName %></strong>!
+                </div>
+            </div>
+
+            <div class="banner-art">
+                <div class="art-circle"></div>
+                <div class="art-sparkle sparkle-one">✦</div>
+                <div class="art-sparkle sparkle-two">✧</div>
+                <div class="art-heart">💜</div>
+                <img src="/images/login-girl.png" alt="Profile illustration">
+                <div class="art-caption">Be Happy, Chat More ✨</div>
+            </div>
+        </section>
+
+        <section class="profile-layout">
+
+            <div class="left-column">
+
+                <div class="profile-card">
+                    <div class="profile-cover">
+                        <span class="cover-star star-one">✦</span>
+                        <span class="cover-star star-two">✧</span>
+                        <span class="cover-label">CHATCONNECT MEMBER</span>
+                    </div>
+
+                    <div class="profile-main">
+                        <div class="avatar-wrapper">
+                            <div class="profile-avatar">
+                                <span>👤</span>
+                            </div>
+                            <span class="avatar-online"></span>
+                        </div>
+
+                        <span class="member-badge">✦ PREMIUM COMMUNITY MEMBER</span>
+
+                        <h2><%= userName %></h2>
+
+                        <p class="username">
+                            @<%= userName.toLowerCase().replace(/\s+/g, '_') %>
+                        </p>
+
+                        <p class="profile-description">
+                            Welcome to my ChatConnect profile!
+                            Making connections and sharing happy moments.
+                        </p>
+
+                        <div class="profile-stats">
+                            <div class="stat-item">
+                                <span class="stat-icon">💬</span>
+                                <strong>Chat</strong>
+                                <small>Messages</small>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-icon">💜</span>
+                                <strong>Friends</strong>
+                                <small>Connections</small>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-icon">🌟</span>
+                                <strong>Active</strong>
+                                <small>Status</small>
+                            </div>
+                        </div>
+
+                        <a href="/edit-profile" class="edit-button">
+                            <span>✏️</span> Edit Profile
+                        </a>
+                    </div>
+                </div>
+
+                <div class="mini-card">
+                    <div class="mini-icon">💜</div>
+                    <div>
+                        <h3>Stay Connected!</h3>
+                        <p>Your next great conversation is just one click away.</p>
+                    </div>
+                    <span class="mini-sparkle">✦</span>
+                </div>
+
+            </div>
+
+            <div class="right-column">
+
+                <section class="details-card">
+                    <div class="card-heading">
+                        <div>
+                            <span class="small-heading">YOUR DETAILS</span>
+                            <h2>Account Information</h2>
+                        </div>
+                        <span class="heading-icon">✦</span>
+                    </div>
+
+                    <div class="detail-row">
+                        <div class="detail-icon email-icon">✉</div>
+                        <div class="detail-text">
+                            <span>EMAIL ADDRESS</span>
+                            <strong><%= userEmail %></strong>
+                        </div>
+                        <span class="verified-badge">✓</span>
+                    </div>
+
+                    <div class="detail-row">
+                        <div class="detail-icon name-icon">👤</div>
+                        <div class="detail-text">
+                            <span>FULL NAME</span>
+                            <strong><%= userName %></strong>
+                        </div>
+                    </div>
+
+                    <div class="detail-row">
+                        <div class="detail-icon community-icon">🌍</div>
+                        <div class="detail-text">
+                            <span>COMMUNITY</span>
+                            <strong>ChatConnect Community</strong>
+                        </div>
+                    </div>
+
+                    <div class="detail-row">
+                        <div class="detail-icon status-icon">✨</div>
+                        <div class="detail-text">
+                            <span>ACCOUNT STATUS</span>
+                            <strong class="active-status">
+                                <span></span> Active Member
+                            </strong>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="settings-card">
+                    <div class="card-heading">
+                        <div>
+                            <span class="small-heading">PERSONAL SPACE</span>
+                            <h2>Quick Access</h2>
+                        </div>
+                        <span class="heading-icon">⚙</span>
+                    </div>
+
+                    <a href="/dashboard" class="setting-row">
+                        <div class="setting-icon">🏠</div>
+                        <div>
+                            <strong>Dashboard</strong>
+                            <small>Explore your chat space</small>
+                        </div>
+                        <span class="setting-arrow">›</span>
+                    </a>
+
+                    <a href="/public-chat" class="setting-row">
+                        <div class="setting-icon">💬</div>
+                        <div>
+                            <strong>Public Rooms</strong>
+                            <small>Meet and chat with everyone</small>
+                        </div>
+                        <span class="setting-arrow">›</span>
+                    </a>
+
+                    <a href="/private-chat" class="setting-row">
+                        <div class="setting-icon">💌</div>
+                        <div>
+                            <strong>Private Chat</strong>
+                            <small>Enjoy personal conversations</small>
+                        </div>
+                        <span class="setting-arrow">›</span>
+                    </a>
+                </section>
+
+                <div class="happy-card">
+                    <span>💜</span>
+                    <div>
+                        <h3>Spread Happiness!</h3>
+                        <p>Connect • Share • Smile</p>
+                    </div>
+                    <span class="happy-star">✧</span>
+                </div>
+
+            </div>
+        </section>
+
+        <div class="back-button">
+            <a href="/dashboard">← Back to Dashboard</a>
+        </div>
+
+        <footer>
+            Made with <span>♥</span> for the ChatConnect Community
+        </footer>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatConnect - Register</title>
+    <link rel="stylesheet" href="/css/register.css">
+</head>
+<body>
+
+    <div class="bg-shape shape-one"></div>
+    <div class="bg-shape shape-two"></div>
+    <div class="bg-dots dots-left"></div>
+    <div class="bg-dots dots-right"></div>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="/" class="logo">
+            <span class="logo-icon">💬</span>
+            <span>Chat<span>Connect</span></span>
+        </a>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/register" class="active">Register</a>
+            <a href="/login">Login</a>
+        </nav>
+
+        <div class="online-status">
+            <span></span>
+            Online
+        </div>
+    </header>
+
+    <!-- MAIN SECTION -->
+    <main class="register-container">
+
+        <!-- LEFT SIDE -->
+        <section class="register-info">
+
+            <div class="welcome-tag">
+                ✨ Welcome to ChatConnect
+            </div>
+
+            <h1>
+                Connect With
+                <span>Your World!</span>
+            </h1>
+
+            <p class="info-description">
+                Make new friends, share your thoughts
+                and enjoy real-time conversations.
+            </p>
+
+            <div class="heart-divider">♡ ─── ♡ ─── ♡</div>
+
+            <!-- FRIENDS IMAGE -->
+            <div class="illustration-box">
+                <img
+                    src="/images/register-friends.png"
+                    alt="Friends chatting together"
+                >
+
+                <div class="floating-heart">♥</div>
+                <div class="floating-chat">•••</div>
+            </div>
+
+            <div class="community-message">
+                <div class="community-icon">💜</div>
+                <div>
+                    <h3>Join Our Community</h3>
+                    <p>Connect • Chat • Share</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- RIGHT SIDE -->
+        <section class="register-card">
+
+            <div class="register-icon">👤</div>
+
+            <h2>Create Account</h2>
+
+            <p class="subtitle">
+                Join us and start chatting today!
+            </p>
+
+            <div class="title-line"></div>
+
+            <!-- REGISTER FORM -->
+            <form action="/register" method="POST">
+
+                <div class="input-group">
+                    <span class="input-icon">👤</span>
+                    <input
+                        type="text"
+                        name="name"
+                        placeholder="Full Name"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <span class="input-icon">✉️</span>
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="Email Address"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <span class="input-icon">🔒</span>
+                    <input
+                        type="password"
+                        name="password"
+                        placeholder="Password"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <span class="input-icon">🔐</span>
+                    <input
+                        type="password"
+                        name="confirmPassword"
+                        placeholder="Confirm Password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="register-button">
+                    Register <span>🚀</span>
+                </button>
+
+            </form>
+
+            <div class="or-divider">
+                <span></span>
+                OR
+                <span></span>
+            </div>
+
+            <p class="login-link">
+                Already have an account?
+                <a href="/login">Login Here</a>
+            </p>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

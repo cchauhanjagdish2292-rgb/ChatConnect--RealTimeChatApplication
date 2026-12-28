@@ -1,0 +1,1956 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatConnect - Private Chat</title>
+    <link rel="stylesheet" href="/css/private-chat.css">
+
+    <style>
+        .message-actions {
+            display: none;
+            gap: 7px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+            padding-top: 9px;
+            border-top: 1px solid rgba(128, 59, 226, 0.18);
+        }
+
+        .message-actions.show { display: flex; }
+
+        .message-action-btn {
+            border: none;
+            border-radius: 8px;
+            padding: 7px 10px;
+            background: #f1e8ff;
+            color: #6829d9;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .message-action-btn:hover { background: #e2d0ff; }
+
+        .message-action-btn.delete {
+            color: #d63363;
+            background: #fff0f3;
+        }
+
+        .message-action-btn.delete:hover { background: #ffdae3; }
+
+        .edited-label {
+            font-size: 11px;
+            color: #9878c9;
+            margin-left: 5px;
+            font-style: italic;
+        }
+
+        .message.sent { cursor: pointer; }
+        .message.received { cursor: default; }
+
+        .call-buttons {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .call-button {
+            border: none;
+            border-radius: 12px;
+            padding: 10px 13px;
+            background: #f1e8ff;
+            color: #6829d9;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .call-button:hover:not(:disabled) {
+            background: #e2d0ff;
+            transform: translateY(-1px);
+        }
+
+        .call-button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .call-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(30, 15, 55, 0.72);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .call-overlay.show { display: flex; }
+
+        .call-box {
+            width: 100%;
+            max-width: 520px;
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
+        }
+
+        .call-box h2 {
+            color: #6829d9;
+            margin-bottom: 8px;
+        }
+
+        .call-status {
+            color: #76658e;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .call-video-area {
+            display: none;
+            position: relative;
+            width: 100%;
+            min-height: 220px;
+            background: #241638;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 18px;
+        }
+
+        .call-video-area.show { display: block; }
+
+        #remoteVideo {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+            background: #241638;
+        }
+
+        #localVideo {
+            position: absolute;
+            right: 12px;
+            bottom: 12px;
+            width: 115px;
+            height: 85px;
+            object-fit: cover;
+            border: 2px solid white;
+            border-radius: 10px;
+            background: #39245c;
+            z-index: 2;
+        }
+
+        .call-actions {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+        }
+
+        .call-action-button {
+            border: none;
+            border-radius: 12px;
+            padding: 12px 20px;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .accept-call-button { background: #20a464; }
+
+        .reject-call-button,
+        .end-call-button { background: #dc3545; }
+
+        .call-action-button:hover { opacity: 0.88; }
+
+        .new-message-toast {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            z-index: 10000;
+            width: min(350px, calc(100% - 30px));
+            padding: 17px 20px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #6829d9, #a66af5);
+            color: white;
+            box-shadow: 0 12px 35px rgba(70, 30, 130, 0.3);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(30px);
+            transition: 0.3s ease;
+            cursor: pointer;
+        }
+
+        .new-message-toast.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+        }
+
+        .new-message-toast strong { font-size: 14px; }
+
+        .new-message-toast span {
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        .unread-message-badge {
+            min-width: 21px;
+            height: 21px;
+            padding: 0 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50px;
+            background: #e83e8c;
+            color: white;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        @media (max-width: 600px) {
+            .call-buttons { gap: 5px; }
+            .call-button { padding: 8px; font-size: 12px; }
+            .call-box { padding: 18px; }
+            .new-message-toast {
+                top: 12px;
+                right: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body
+    data-current-user-id="<%= currentUserId %>"
+    data-current-user-name="<%= currentUserName %>"
+>
+    <header class="navbar">
+        <div class="logo">💬 ChatConnect</div>
+        <nav>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/public-chat">Public Rooms</a>
+            <a href="/profile">My Profile</a>
+            <a href="/logout">Logout</a>
+        </nav>
+    </header>
+
+    <main class="chat-container">
+        <section class="chat-heading">
+            <div class="heading-content">
+                <span class="tagline">💜 YOUR PERSONAL SPACE</span>
+                <h1>Private <span>Chat</span></h1>
+                <p>Where meaningful conversations begin. ✨</p>
+            </div>
+
+            <div class="heading-girl">
+                <img src="/images/private-girl.png"
+                     alt="Private Chat Girl"
+                     class="banner-girl">
+            </div>
+        </section>
+
+        <section class="chat-window">
+            <aside class="chat-sidebar">
+                <div class="sidebar-heading">
+                    <div>
+                        <h2>Messages</h2>
+                        <p>Stay connected with friends</p>
+                    </div>
+                    <span class="friend-count"><%= users.length %></span>
+                </div>
+
+                <div class="friend-search">
+                    <span>🔍</span>
+                    <input type="text" id="searchFriends"
+                           placeholder="Search friends...">
+                </div>
+
+                <div class="sidebar-tabs">
+                    <span class="tab-active">All Chats</span>
+                </div>
+
+                <div class="friend-list" id="friendList">
+                    <% if (users.length === 0) { %>
+                        <p class="no-friends">
+                            No other registered users found.
+                        </p>
+                    <% } %>
+
+                    <% users.forEach((user, index) => { %>
+                        <div
+                            class="friend <%= index === 0 ? 'active' : '' %>"
+                            data-user-id="<%= user._id %>"
+                            data-user-name="<%= user.name %>"
+                        >
+                            <div class="friend-avatar avatar-one">👤</div>
+
+                            <div class="friend-info">
+                                <h3><%= user.name %></h3>
+                                <p><%= user.email %></p>
+                            </div>
+
+                            <div class="friend-meta">
+                                <span>Chat</span>
+                            </div>
+                        </div>
+                    <% }); %>
+                </div>
+
+                <div class="sidebar-footer">
+                    💜 Every message brings us closer.
+                </div>
+            </aside>
+
+            <section class="chat-main">
+                <div class="chat-header">
+                    <div class="chat-user">
+                        <div class="friend-avatar avatar-one"
+                             id="selectedAvatar">👤</div>
+
+                        <div>
+                            <h2 id="selectedUserName">Select a friend</h2>
+                            <p>
+                                <span class="status-dot"></span>
+                                Private Conversation
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="call-buttons">
+                        <button type="button" class="call-button"
+                                id="voiceCallButton"
+                                title="Voice Call" disabled>
+                            📞 Voice
+                        </button>
+
+                        <button type="button" class="call-button"
+                                id="videoCallButton"
+                                title="Video Call" disabled>
+                            📹 Video
+                        </button>
+
+                        <div class="chat-header-icon">💜</div>
+                    </div>
+                </div>
+
+                <div class="chat-messages" id="chatMessages">
+                    <div class="date-label">
+                        <span>Today</span>
+                    </div>
+
+                    <p class="empty-chat" id="emptyChat">
+                        Select a friend to start chatting. 💜
+                    </p>
+
+                    <div class="typing-indicator"
+                         id="typingIndicator"
+                         style="display:none;">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span id="typingText">Typing...</span>
+                    </div>
+                </div>
+
+                <div class="composer-area">
+                    <div class="emoji-picker" id="emojiPicker" hidden>
+                        <button type="button" class="emoji-option">😊</button>
+                        <button type="button" class="emoji-option">😂</button>
+                        <button type="button" class="emoji-option">🤣</button>
+                        <button type="button" class="emoji-option">😍</button>
+                        <button type="button" class="emoji-option">😘</button>
+                        <button type="button" class="emoji-option">🥰</button>
+                        <button type="button" class="emoji-option">❤️</button>
+                        <button type="button" class="emoji-option">💕</button>
+                        <button type="button" class="emoji-option">💜</button>
+                        <button type="button" class="emoji-option">💖</button>
+                        <button type="button" class="emoji-option">👍</button>
+                        <button type="button" class="emoji-option">👏</button>
+                        <button type="button" class="emoji-option">🙏</button>
+                        <button type="button" class="emoji-option">🎉</button>
+                        <button type="button" class="emoji-option">🔥</button>
+                        <button type="button" class="emoji-option">😢</button>
+                        <button type="button" class="emoji-option">😭</button>
+                        <button type="button" class="emoji-option">😉</button>
+                        <button type="button" class="emoji-option">😎</button>
+                        <button type="button" class="emoji-option">🤗</button>
+                    </div>
+
+                    <div class="message-input">
+                        <button type="button" class="emoji-toggle"
+                                id="emojiToggle" disabled>😊</button>
+
+                        <input type="text" id="messageInput"
+                               placeholder="Select a friend first..."
+                               autocomplete="off" disabled>
+
+                        <button class="send-button" id="sendButton"
+                                title="Send Message" disabled>➤</button>
+                    </div>
+                </div>
+
+                <div class="chat-note">
+                    💜 Your conversations are special.
+                </div>
+            </section>
+        </section>
+
+        <div class="back-button">
+            <a href="/dashboard">← Back to Dashboard</a>
+        </div>
+    </main>
+
+    <div class="call-overlay" id="callOverlay">
+        <div class="call-box">
+            <h2 id="callTitle">ChatConnect Call</h2>
+            <p class="call-status" id="callStatus">Calling...</p>
+
+            <div class="call-video-area" id="callVideoArea">
+                <video id="remoteVideo" autoplay playsinline></video>
+                <video id="localVideo" autoplay playsinline muted></video>
+            </div>
+
+            <audio id="remoteAudio" autoplay playsinline></audio>
+
+            <div class="call-actions" id="incomingCallActions"
+                 style="display:none;">
+                <button type="button"
+                        class="call-action-button accept-call-button"
+                        id="acceptCallButton">✔ Accept</button>
+
+                <button type="button"
+                        class="call-action-button reject-call-button"
+                        id="rejectCallButton">✖ Reject</button>
+            </div>
+
+            <div class="call-actions" id="activeCallActions"
+                 style="display:none;">
+                <button type="button"
+                        class="call-action-button end-call-button"
+                        id="endCallButton">📞 End Call</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="new-message-toast" id="newMessageToast"
+         role="status" aria-live="polite">
+        <strong id="newMessageToastTitle">New message</strong>
+        <span id="newMessageToastText"></span>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+
+    <script>
+        const socket = io();
+
+        const currentUserId = String(document.body.dataset.currentUserId);
+        const currentUserName = document.body.dataset.currentUserName;
+
+        const chatMessages = document.getElementById('chatMessages');
+        const selectedUserName = document.getElementById('selectedUserName');
+        const messageInput = document.getElementById('messageInput');
+        const sendButton = document.getElementById('sendButton');
+        const searchFriends = document.getElementById('searchFriends');
+
+        const emojiToggle = document.getElementById('emojiToggle');
+        const emojiPicker = document.getElementById('emojiPicker');
+
+        let typingIndicator = document.getElementById('typingIndicator');
+        let typingText = document.getElementById('typingText');
+
+        let selectedUserId = null;
+        let selectedName = '';
+        let typingTimer = null;
+
+        const newMessageToast = document.getElementById('newMessageToast');
+        const newMessageToastTitle = document.getElementById('newMessageToastTitle');
+        const newMessageToastText = document.getElementById('newMessageToastText');
+
+        const unreadMessageCounts = new Map();
+        let newMessageToastTimer = null;
+        let notifiedFriendId = null;
+
+        // ----------------------------------
+        // BROWSER NOTIFICATIONS
+        // ----------------------------------
+
+        async function requestNotificationPermission() {
+            if (!('Notification' in window)) return;
+
+            if (Notification.permission === 'default') {
+                try {
+                    await Notification.requestPermission();
+                } catch (error) {
+                    console.log('Notification permission:', error);
+                }
+            }
+        }
+
+        document.addEventListener('click', function firstInteraction() {
+            requestNotificationPermission();
+            document.removeEventListener('click', firstInteraction);
+        });
+
+        function showBrowserNotification(senderName, messageText, senderId) {
+            if (!('Notification' in window)) return;
+            if (Notification.permission !== 'granted') return;
+
+            try {
+                const notification = new Notification(
+                    '💜 New message from ' + senderName,
+                    {
+                        body: String(messageText || 'You received a new message'),
+                        icon: '/images/private-girl.png',
+                        tag: 'chatconnect-' + senderId + '-' + Date.now(),
+                        renotify: true
+                    }
+                );
+
+                notification.onclick = function() {
+                    window.focus();
+
+                    const friend = Array.from(
+                        document.querySelectorAll('.friend')
+                    ).find(item =>
+                        String(item.dataset.userId) === String(senderId)
+                    );
+
+                    if (friend) selectFriend(friend);
+
+                    notification.close();
+                };
+            } catch (error) {
+                console.log('Browser notification error:', error);
+            }
+        }
+
+        function updateUnreadBadge(friendId) {
+            const friend = Array.from(
+                document.querySelectorAll('.friend')
+            ).find(item =>
+                String(item.dataset.userId) === String(friendId)
+            );
+
+            if (!friend) return;
+
+            const meta = friend.querySelector('.friend-meta');
+            if (!meta) return;
+
+            const count =
+                (unreadMessageCounts.get(String(friendId)) || 0) + 1;
+
+            unreadMessageCounts.set(String(friendId), count);
+
+            let badge = meta.querySelector('.unread-message-badge');
+
+            if (!badge) {
+                badge = document.createElement('span');
+                badge.className = 'unread-message-badge';
+                meta.appendChild(badge);
+            }
+
+            badge.textContent = count > 99 ? '99+' : String(count);
+        }
+
+        function clearUnreadBadge(friendId) {
+            unreadMessageCounts.delete(String(friendId));
+
+            const friend = Array.from(
+                document.querySelectorAll('.friend')
+            ).find(item =>
+                String(item.dataset.userId) === String(friendId)
+            );
+
+            const badge =
+                friend && friend.querySelector('.unread-message-badge');
+
+            if (badge) badge.remove();
+        }
+
+        function moveFriendToTop(friendId) {
+            const friend = Array.from(
+                document.querySelectorAll('.friend')
+            ).find(item =>
+                String(item.dataset.userId) === String(friendId)
+            );
+
+            const friendList = document.getElementById('friendList');
+
+            if (friend && friendList) {
+                friendList.prepend(friend);
+            }
+        }
+
+        function showNewMessageToast(senderName, messageText, senderId) {
+            notifiedFriendId = String(senderId);
+
+            newMessageToastTitle.textContent =
+                'New message from ' + senderName;
+
+            newMessageToastText.textContent =
+                String(messageText || 'You received a new message');
+
+            newMessageToast.classList.add('show');
+
+            clearTimeout(newMessageToastTimer);
+
+            newMessageToastTimer = setTimeout(function() {
+                newMessageToast.classList.remove('show');
+            }, 4500);
+        }
+
+        window.__openNotifiedFriend = function() {
+            if (!notifiedFriendId) return;
+
+            const friend = Array.from(
+                document.querySelectorAll('.friend')
+            ).find(item =>
+                String(item.dataset.userId) === notifiedFriendId
+            );
+
+            if (friend) selectFriend(friend);
+
+            newMessageToast.classList.remove('show');
+        };
+
+        newMessageToast.addEventListener('click', function() {
+            window.__openNotifiedFriend();
+        });
+
+        // ----------------------------------
+        // ELEMENTS
+        // ----------------------------------
+
+        const voiceCallButton = document.getElementById('voiceCallButton');
+        const videoCallButton = document.getElementById('videoCallButton');
+
+        const callOverlay = document.getElementById('callOverlay');
+        const callTitle = document.getElementById('callTitle');
+        const callStatus = document.getElementById('callStatus');
+
+        const callVideoArea = document.getElementById('callVideoArea');
+        const localVideo = document.getElementById('localVideo');
+        const remoteVideo = document.getElementById('remoteVideo');
+        const remoteAudio = document.getElementById('remoteAudio');
+
+        const incomingCallActions =
+            document.getElementById('incomingCallActions');
+
+        const activeCallActions =
+            document.getElementById('activeCallActions');
+
+        const acceptCallButton =
+            document.getElementById('acceptCallButton');
+
+        const rejectCallButton =
+            document.getElementById('rejectCallButton');
+
+        const endCallButton =
+            document.getElementById('endCallButton');
+
+        let activeCall = null;
+        let peerConnection = null;
+        let localStream = null;
+        let remoteStream = null;
+        let pendingIceCandidates = [];
+        let pendingOffer = null;
+
+        // ----------------------------------
+        // RINGTONE USING WEB AUDIO
+        // ----------------------------------
+
+        let ringtoneContext = null;
+        let ringtoneTimer = null;
+        let ringtoneType = null;
+
+        function stopRingtone() {
+            if (ringtoneTimer) {
+                clearInterval(ringtoneTimer);
+                ringtoneTimer = null;
+            }
+
+            ringtoneType = null;
+        }
+
+        async function playTone(frequency, duration) {
+            try {
+                if (!ringtoneContext) {
+                    const AudioContextClass =
+                        window.AudioContext || window.webkitAudioContext;
+
+                    if (!AudioContextClass) return;
+
+                    ringtoneContext = new AudioContextClass();
+                }
+
+                if (ringtoneContext.state === 'suspended') {
+                    await ringtoneContext.resume();
+                }
+
+                const oscillator = ringtoneContext.createOscillator();
+                const gain = ringtoneContext.createGain();
+
+                oscillator.type = 'sine';
+                oscillator.frequency.value = frequency;
+
+                gain.gain.setValueAtTime(
+                    0.0001,
+                    ringtoneContext.currentTime
+                );
+
+                gain.gain.exponentialRampToValueAtTime(
+                    0.16,
+                    ringtoneContext.currentTime + 0.04
+                );
+
+                gain.gain.exponentialRampToValueAtTime(
+                    0.0001,
+                    ringtoneContext.currentTime + duration
+                );
+
+                oscillator.connect(gain);
+                gain.connect(ringtoneContext.destination);
+
+                oscillator.start();
+                oscillator.stop(
+                    ringtoneContext.currentTime + duration + 0.05
+                );
+            } catch (error) {
+                console.log('Ringtone error:', error);
+            }
+        }
+
+        function startRingtone(type) {
+            stopRingtone();
+
+            ringtoneType = type;
+
+            if (type === 'incoming') {
+                playTone(880, 0.35);
+
+                ringtoneTimer = setInterval(function() {
+                    if (ringtoneType !== 'incoming') return;
+
+                    playTone(880, 0.35);
+
+                    setTimeout(function() {
+                        if (ringtoneType === 'incoming') {
+                            playTone(660, 0.35);
+                        }
+                    }, 450);
+                }, 1500);
+            }
+
+            if (type === 'outgoing') {
+                playTone(440, 0.65);
+
+                ringtoneTimer = setInterval(function() {
+                    if (ringtoneType !== 'outgoing') return;
+
+                    playTone(440, 0.65);
+
+                    setTimeout(function() {
+                        if (ringtoneType === 'outgoing') {
+                            playTone(480, 0.65);
+                        }
+                    }, 750);
+                }, 2500);
+            }
+        }
+
+        // ----------------------------------
+        // CHAT FUNCTIONS
+        // ----------------------------------
+
+        function resetChatMessages() {
+            chatMessages.innerHTML = `
+                <div class="date-label">
+                    <span>Today</span>
+                </div>
+
+                <div class="typing-indicator"
+                     id="typingIndicator"
+                     style="display:none;">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span id="typingText">Typing...</span>
+                </div>
+            `;
+
+            typingIndicator =
+                document.getElementById('typingIndicator');
+
+            typingText =
+                document.getElementById('typingText');
+        }
+
+        function selectFriend(friend) {
+            selectedUserId = String(friend.dataset.userId);
+            selectedName = friend.dataset.userName;
+
+            clearUnreadBadge(selectedUserId);
+
+            selectedUserName.textContent = selectedName;
+
+            document.querySelectorAll('.friend').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            friend.classList.add('active');
+
+            messageInput.disabled = false;
+            sendButton.disabled = false;
+            emojiToggle.disabled = false;
+
+            voiceCallButton.disabled = false;
+            videoCallButton.disabled = false;
+
+            messageInput.placeholder =
+                'Write your message to ' + selectedName + '...';
+
+            emojiPicker.hidden = true;
+
+            resetChatMessages();
+            messageInput.focus();
+
+            socket.emit('get-private-history', selectedUserId);
+        }
+
+        document.querySelectorAll('.friend').forEach(friend => {
+            friend.addEventListener('click', function() {
+                selectFriend(this);
+            });
+        });
+
+        searchFriends.addEventListener('input', function() {
+            const searchText = this.value.toLowerCase();
+
+            document.querySelectorAll('.friend').forEach(friend => {
+                const name = friend.dataset.userName.toLowerCase();
+
+                friend.style.display =
+                    name.includes(searchText) ? 'flex' : 'none';
+            });
+        });
+
+        function displayMessage(message) {
+            const isSent =
+                String(message.senderId) === currentUserId;
+
+            const messageDiv = document.createElement('div');
+
+            messageDiv.className =
+                isSent ? 'message sent' : 'message received';
+
+            if (message._id) {
+                messageDiv.dataset.messageId = String(message._id);
+            }
+
+            if (!isSent) {
+                const avatar = document.createElement('div');
+                avatar.className = 'message-avatar';
+                avatar.textContent = '👤';
+                messageDiv.appendChild(avatar);
+            }
+
+            const content = document.createElement('div');
+            content.className = 'message-content';
+
+            const senderName = document.createElement('strong');
+            senderName.className = 'message-sender-name';
+
+            senderName.textContent =
+                isSent ? currentUserName : selectedName;
+
+            const paragraph = document.createElement('p');
+            paragraph.className = 'message-text';
+            paragraph.textContent = message.message;
+
+            const time = document.createElement('span');
+            time.className = 'message-time';
+            time.textContent = message.time || '';
+
+            content.appendChild(senderName);
+            content.appendChild(paragraph);
+
+            if (message.edited) {
+                const editedLabel = document.createElement('span');
+                editedLabel.className = 'edited-label';
+                editedLabel.textContent = '(edited)';
+                content.appendChild(editedLabel);
+            }
+
+            content.appendChild(time);
+
+            if (isSent && message._id && !message.isDeletedForEveryone) {
+                const actions = document.createElement('div');
+                actions.className = 'message-actions';
+
+                const editButton = document.createElement('button');
+                editButton.type = 'button';
+                editButton.className = 'message-action-btn';
+                editButton.textContent = '✏️ Edit Message';
+
+                const deleteMeButton = document.createElement('button');
+                deleteMeButton.type = 'button';
+                deleteMeButton.className =
+                    'message-action-btn delete';
+                deleteMeButton.textContent = '🗑️ Delete for Me';
+
+                const deleteEveryoneButton =
+                    document.createElement('button');
+
+                deleteEveryoneButton.type = 'button';
+                deleteEveryoneButton.className =
+                    'message-action-btn delete';
+                deleteEveryoneButton.textContent =
+                    '🗑️ Delete for Everyone';
+
+                editButton.addEventListener('click', function(event) {
+                    event.stopPropagation();
+
+                    const oldMessage = paragraph.textContent;
+
+                    const newMessage = prompt(
+                        'Edit your message:',
+                        oldMessage
+                    );
+
+                    if (newMessage === null) return;
+
+                    const updatedMessage = newMessage.trim();
+
+                    if (!updatedMessage) {
+                        alert('Message cannot be empty.');
+                        return;
+                    }
+
+                    if (updatedMessage.length > 1000) {
+                        alert('Message cannot exceed 1000 characters.');
+                        return;
+                    }
+
+                    socket.emit('edit-private-message', {
+                        messageId: message._id,
+                        receiverId: selectedUserId,
+                        message: updatedMessage
+                    });
+
+                    actions.classList.remove('show');
+                });
+
+                deleteMeButton.addEventListener('click', function(event) {
+                    event.stopPropagation();
+
+                    if (!confirm('Delete this message for you?')) return;
+
+                    socket.emit('delete-private-message-for-me', {
+                        messageId: message._id,
+                        otherUserId: selectedUserId
+                    });
+                });
+
+                deleteEveryoneButton.addEventListener(
+                    'click',
+                    function(event) {
+                        event.stopPropagation();
+
+                        if (!confirm(
+                            'Delete this message for everyone?'
+                        )) return;
+
+                        socket.emit(
+                            'delete-private-message-for-everyone',
+                            {
+                                messageId: message._id,
+                                receiverId: selectedUserId
+                            }
+                        );
+
+                        actions.classList.remove('show');
+                    }
+                );
+
+                actions.appendChild(editButton);
+                actions.appendChild(deleteMeButton);
+                actions.appendChild(deleteEveryoneButton);
+
+                content.appendChild(actions);
+
+                messageDiv.addEventListener('click', function(event) {
+                    if (event.target.closest('.message-actions')) return;
+
+                    document.querySelectorAll(
+                        '.message-actions.show'
+                    ).forEach(menu => {
+                        if (menu !== actions) {
+                            menu.classList.remove('show');
+                        }
+                    });
+
+                    actions.classList.toggle('show');
+                });
+            }
+
+            messageDiv.appendChild(content);
+            chatMessages.appendChild(messageDiv);
+
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        socket.on('private-chat-history', function(data) {
+            if (String(data.otherUserId) !== selectedUserId) return;
+
+            resetChatMessages();
+
+            data.messages.forEach(message => {
+                displayMessage(message);
+            });
+        });
+
+        function sendPrivateMessage() {
+            const message = messageInput.value.trim();
+
+            if (!selectedUserId || !message) return;
+
+            socket.emit('private-message', {
+                receiverId: selectedUserId,
+                message: message
+            });
+
+            messageInput.value = '';
+            emojiPicker.hidden = true;
+            messageInput.focus();
+        }
+
+        sendButton.addEventListener('click', sendPrivateMessage);
+
+        messageInput.addEventListener('keydown', function(event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                sendPrivateMessage();
+            }
+        });
+
+        // ----------------------------------
+        // RECEIVE PRIVATE MESSAGE
+        // ----------------------------------
+
+        socket.on('receive-private-message', function(message) {
+            const senderId = String(message.senderId);
+            const receiverId = String(message.receiverId);
+
+            if (
+                receiverId === currentUserId &&
+                senderId !== currentUserId
+            ) {
+                const senderName = message.sender || 'New message';
+
+                moveFriendToTop(senderId);
+
+                const isCurrentConversation =
+                    senderId === selectedUserId;
+
+                if (isCurrentConversation) {
+                    displayMessage(message);
+                } else {
+                    updateUnreadBadge(senderId);
+                }
+
+                showNewMessageToast(
+                    senderName,
+                    message.message,
+                    senderId
+                );
+
+                showBrowserNotification(
+                    senderName,
+                    message.message,
+                    senderId
+                );
+
+                return;
+            }
+
+            if (
+                senderId === currentUserId &&
+                receiverId === selectedUserId
+            ) {
+                displayMessage(message);
+            }
+        });
+
+        socket.on('private-message-edited', function(data) {
+            const messageDiv = Array.from(
+                document.querySelectorAll('.message[data-message-id]')
+            ).find(item =>
+                item.dataset.messageId === String(data.messageId)
+            );
+
+            if (!messageDiv) return;
+
+            const paragraph =
+                messageDiv.querySelector('.message-text');
+
+            if (paragraph) {
+                paragraph.textContent = data.message;
+            }
+
+            let editedLabel =
+                messageDiv.querySelector('.edited-label');
+
+            if (!editedLabel) {
+                editedLabel = document.createElement('span');
+                editedLabel.className = 'edited-label';
+
+                const time =
+                    messageDiv.querySelector('.message-time');
+
+                if (time) time.before(editedLabel);
+            }
+
+            editedLabel.textContent = '(edited)';
+        });
+
+        socket.on('private-message-deleted-for-me', function(data) {
+            const messageDiv = Array.from(
+                document.querySelectorAll('.message[data-message-id]')
+            ).find(item =>
+                item.dataset.messageId === String(data.messageId)
+            );
+
+            if (messageDiv) messageDiv.remove();
+        });
+
+        socket.on('private-message-deleted-for-everyone', function(data) {
+            const messageDiv = Array.from(
+                document.querySelectorAll('.message[data-message-id]')
+            ).find(item =>
+                item.dataset.messageId === String(data.messageId)
+            );
+
+            if (!messageDiv) return;
+
+            const content =
+                messageDiv.querySelector('.message-content');
+
+            content.innerHTML = '';
+
+            const paragraph = document.createElement('p');
+            paragraph.className = 'message-text';
+            paragraph.textContent = 'This message was deleted';
+
+            content.appendChild(paragraph);
+            messageDiv.style.cursor = 'default';
+        });
+
+        // ----------------------------------
+        // EMOJI PICKER
+        // ----------------------------------
+
+        emojiToggle.addEventListener('click', function() {
+            emojiPicker.hidden = !emojiPicker.hidden;
+        });
+
+        emojiPicker.addEventListener('click', function(event) {
+            const button = event.target.closest('.emoji-option');
+
+            if (!button) return;
+
+            const emoji = button.textContent;
+            const start = messageInput.selectionStart;
+            const end = messageInput.selectionEnd;
+            const oldValue = messageInput.value;
+
+            messageInput.value =
+                oldValue.slice(0, start) +
+                emoji +
+                oldValue.slice(end);
+
+            const newPosition = start + emoji.length;
+
+            messageInput.focus();
+
+            messageInput.setSelectionRange(
+                newPosition,
+                newPosition
+            );
+
+            messageInput.dispatchEvent(new Event('input'));
+        });
+
+        document.addEventListener('click', function(event) {
+            if (
+                !emojiPicker.contains(event.target) &&
+                !emojiToggle.contains(event.target)
+            ) {
+                emojiPicker.hidden = true;
+            }
+        });
+
+        // ----------------------------------
+        // PRIVATE TYPING
+        // ----------------------------------
+
+        messageInput.addEventListener('input', function() {
+            if (!selectedUserId) return;
+
+            socket.emit('private-typing', selectedUserId);
+
+            clearTimeout(typingTimer);
+
+            typingTimer = setTimeout(function() {
+                socket.emit(
+                    'private-stop-typing',
+                    selectedUserId
+                );
+            }, 1000);
+        });
+
+        socket.on('private-user-typing', function(data) {
+            if (String(data.senderId) !== selectedUserId) return;
+
+            typingText.textContent =
+                selectedName + ' is typing...';
+
+            typingIndicator.style.display = 'flex';
+        });
+
+        socket.on('private-user-stop-typing', function(data) {
+            if (String(data.senderId) !== selectedUserId) return;
+
+            typingIndicator.style.display = 'none';
+        });
+
+        socket.on('private-message-error', function(error) {
+            alert(error);
+        });
+
+        // ----------------------------------
+        // CALL SCREEN
+        // ----------------------------------
+
+        function showCallScreen(title, status, isVideo) {
+            callOverlay.classList.add('show');
+            callTitle.textContent = title;
+            callStatus.textContent = status;
+
+            callVideoArea.classList.toggle('show', isVideo);
+
+            incomingCallActions.style.display = 'none';
+            activeCallActions.style.display = 'none';
+        }
+
+        function updateCallStatus(status) {
+            callStatus.textContent = status;
+        }
+
+        function closeCallScreen() {
+            callOverlay.classList.remove('show');
+            callVideoArea.classList.remove('show');
+
+            incomingCallActions.style.display = 'none';
+            activeCallActions.style.display = 'none';
+
+            localVideo.srcObject = null;
+            remoteVideo.srcObject = null;
+            remoteAudio.srcObject = null;
+
+            callTitle.textContent = 'ChatConnect Call';
+            callStatus.textContent = '';
+        }
+
+        // ----------------------------------
+        // CAMERA AND MICROPHONE
+        // ----------------------------------
+
+        async function getCallMedia(callType) {
+            if (!navigator.mediaDevices ||
+                !navigator.mediaDevices.getUserMedia) {
+                throw new Error(
+                    'Camera and microphone are not supported here. Use localhost or HTTPS.'
+                );
+            }
+
+            try {
+                const stream =
+                    await navigator.mediaDevices.getUserMedia({
+                        audio: {
+                            echoCancellation: true,
+                            noiseSuppression: true,
+                            autoGainControl: true
+                        },
+                        video: callType === 'video'
+                            ? {
+                                width: { ideal: 1280 },
+                                height: { ideal: 720 },
+                                facingMode: 'user'
+                            }
+                            : false
+                    });
+
+                localStream = stream;
+
+                if (callType === 'video') {
+                    localVideo.srcObject = stream;
+                    localVideo.muted = true;
+                    callVideoArea.classList.add('show');
+
+                    try {
+                        await localVideo.play();
+                    } catch (error) {
+                        console.log('Local video playback:', error);
+                    }
+                }
+
+                return stream;
+
+            } catch (error) {
+                console.error('Camera / Microphone Error:', error);
+
+                if (error.name === 'NotAllowedError' ||
+                    error.name === 'PermissionDeniedError') {
+                    alert(
+                        'Please allow camera and microphone permission in your browser.'
+                    );
+                } else if (error.name === 'NotFoundError' ||
+                           error.name === 'DevicesNotFoundError') {
+                    alert(
+                        'Camera or microphone was not found on this device.'
+                    );
+                } else if (error.name === 'NotReadableError') {
+                    alert(
+                        'Camera or microphone is already being used by another application.'
+                    );
+                } else {
+                    alert(error.message ||
+                        'Unable to access camera or microphone.');
+                }
+
+                throw error;
+            }
+        }
+
+        // ----------------------------------
+        // PLAY REMOTE AUDIO / VIDEO
+        // ----------------------------------
+
+        async function playRemoteMedia() {
+            if (!activeCall || !remoteStream) return;
+
+            try {
+                if (activeCall.callType === 'video') {
+                    remoteVideo.srcObject = remoteStream;
+                    remoteVideo.muted = false;
+
+                    await remoteVideo.play();
+                } else {
+                    remoteAudio.srcObject = remoteStream;
+                    remoteAudio.muted = false;
+                    remoteAudio.volume = 1;
+
+                    await remoteAudio.play();
+                }
+            } catch (error) {
+                console.log('Remote media autoplay blocked:', error);
+                updateCallStatus(
+                    'Connected. If audio is silent, interact with the call screen.'
+                );
+            }
+        }
+
+        // ----------------------------------
+        // WEBRTC
+        // ----------------------------------
+
+        const rtcConfiguration = {
+            iceServers: [
+                { urls: 'stun:stun.l.google.com:19302' },
+                { urls: 'stun:stun1.l.google.com:19302' }
+            ]
+        };
+
+        function createPeerConnection() {
+            if (peerConnection) return peerConnection;
+
+            peerConnection = new RTCPeerConnection(rtcConfiguration);
+            remoteStream = new MediaStream();
+
+            peerConnection.ontrack = function(event) {
+                if (event.streams && event.streams[0]) {
+                    event.streams[0].getTracks().forEach(track => {
+                        if (!remoteStream.getTracks().some(
+                            existing => existing.id === track.id
+                        )) {
+                            remoteStream.addTrack(track);
+                        }
+                    });
+                } else if (event.track) {
+                    if (!remoteStream.getTracks().some(
+                        existing => existing.id === event.track.id
+                    )) {
+                        remoteStream.addTrack(event.track);
+                    }
+                }
+
+                playRemoteMedia();
+            };
+
+            peerConnection.onicecandidate = function(event) {
+                if (
+                    event.candidate &&
+                    activeCall &&
+                    activeCall.callId
+                ) {
+                    socket.emit('webrtc-ice-candidate', {
+                        callId: activeCall.callId,
+                        candidate: event.candidate
+                    });
+                }
+            };
+
+            peerConnection.onconnectionstatechange = function() {
+                if (!peerConnection) return;
+
+                const state = peerConnection.connectionState;
+
+                if (state === 'connected') {
+                    updateCallStatus('Connected 💜');
+                    stopRingtone();
+                }
+
+                if (state === 'failed') {
+                    updateCallStatus(
+                        'Connection failed. Please try again.'
+                    );
+                }
+
+                if (state === 'disconnected') {
+                    updateCallStatus('Connection interrupted...');
+                }
+            };
+
+            addLocalTracksToConnection();
+
+            return peerConnection;
+        }
+
+        function addLocalTracksToConnection() {
+            if (!peerConnection || !localStream) return;
+
+            const existingTrackIds = peerConnection.getSenders()
+                .filter(sender => sender.track)
+                .map(sender => sender.track.id);
+
+            localStream.getTracks().forEach(track => {
+                if (!existingTrackIds.includes(track.id)) {
+                    peerConnection.addTrack(track, localStream);
+                }
+            });
+        }
+
+        async function addPendingIceCandidates() {
+            if (
+                !peerConnection ||
+                !peerConnection.remoteDescription
+            ) return;
+
+            for (const candidate of pendingIceCandidates) {
+                try {
+                    await peerConnection.addIceCandidate(
+                        new RTCIceCandidate(candidate)
+                    );
+                } catch (error) {
+                    console.error('ICE candidate error:', error);
+                }
+            }
+
+            pendingIceCandidates = [];
+        }
+
+        // ----------------------------------
+        // CALLER CONNECTION
+        // ----------------------------------
+
+        async function startCallerConnection() {
+            try {
+                if (!activeCall) return;
+
+                await getCallMedia(activeCall.callType);
+
+                if (!activeCall) return;
+
+                const connection = createPeerConnection();
+
+                addLocalTracksToConnection();
+
+                const offer = await connection.createOffer();
+
+                await connection.setLocalDescription(offer);
+
+                socket.emit('webrtc-offer', {
+                    callId: activeCall.callId,
+                    offer: connection.localDescription
+                });
+
+                updateCallStatus('Connecting...');
+            } catch (error) {
+                console.error('Unable to start call:', error);
+
+                if (activeCall && activeCall.callId) {
+                    socket.emit('end-call', {
+                        callId: activeCall.callId
+                    });
+                }
+
+                cleanupCall();
+            }
+        }
+
+        // ----------------------------------
+        // RECEIVER CONNECTION
+        // ----------------------------------
+
+        async function startReceiverMedia() {
+            try {
+                if (!activeCall) return;
+
+                await getCallMedia(activeCall.callType);
+
+                if (!activeCall) return;
+
+                createPeerConnection();
+
+                addLocalTracksToConnection();
+
+                updateCallStatus('Connecting...');
+
+                // Offer may have arrived before the camera/microphone
+                // was ready. Process it after media is ready.
+                if (pendingOffer) {
+                    const offer = pendingOffer;
+                    pendingOffer = null;
+                    await handleIncomingOffer(offer);
+                }
+
+            } catch (error) {
+                console.error('Unable to accept call:', error);
+
+                if (activeCall && activeCall.callId) {
+                    socket.emit('end-call', {
+                        callId: activeCall.callId
+                    });
+                }
+
+                cleanupCall();
+            }
+        }
+
+        // ----------------------------------
+        // HANDLE WEBRTC OFFER
+        // ----------------------------------
+
+        async function handleIncomingOffer(data) {
+            try {
+                if (!activeCall || activeCall.role !== 'receiver') return;
+                if (data.callId !== activeCall.callId) return;
+
+                // Do not answer before local microphone/camera is ready.
+                if (!localStream) {
+                    pendingOffer = data;
+                    return;
+                }
+
+                const connection = createPeerConnection();
+
+                addLocalTracksToConnection();
+
+                await connection.setRemoteDescription(
+                    new RTCSessionDescription(data.offer)
+                );
+
+                await addPendingIceCandidates();
+
+                const answer = await connection.createAnswer();
+
+                await connection.setLocalDescription(answer);
+
+                socket.emit('webrtc-answer', {
+                    callId: activeCall.callId,
+                    answer: connection.localDescription
+                });
+
+                updateCallStatus('Connecting...');
+
+            } catch (error) {
+                console.error('Offer error:', error);
+                updateCallStatus('Unable to connect the call.');
+            }
+        }
+
+        // ----------------------------------
+        // CLEANUP
+        // ----------------------------------
+
+        function cleanupCall() {
+            stopRingtone();
+
+            pendingOffer = null;
+            pendingIceCandidates = [];
+
+            if (peerConnection) {
+                peerConnection.ontrack = null;
+                peerConnection.onicecandidate = null;
+                peerConnection.close();
+                peerConnection = null;
+            }
+
+            if (localStream) {
+                localStream.getTracks().forEach(track => {
+                    track.stop();
+                });
+
+                localStream = null;
+            }
+
+            if (remoteStream) {
+                remoteStream.getTracks().forEach(track => {
+                    track.stop();
+                });
+
+                remoteStream = null;
+            }
+
+            activeCall = null;
+
+            closeCallScreen();
+        }
+
+        // ----------------------------------
+        // OUTGOING CALL
+        // ----------------------------------
+
+        voiceCallButton.addEventListener('click', function() {
+            startOutgoingCall('voice');
+        });
+
+        videoCallButton.addEventListener('click', function() {
+            startOutgoingCall('video');
+        });
+
+        function startOutgoingCall(callType) {
+            if (!selectedUserId) {
+                alert('Please select a friend first.');
+                return;
+            }
+
+            if (activeCall) {
+                alert('You are already in a call.');
+                return;
+            }
+
+            if (!socket.connected) {
+                alert('Chat server is disconnected. Please refresh the page.');
+                return;
+            }
+
+            activeCall = {
+                callId: null,
+                peerId: selectedUserId,
+                peerName: selectedName,
+                callType: callType,
+                role: 'caller'
+            };
+
+            showCallScreen(
+                callType === 'video'
+                    ? '📹 Video Call'
+                    : '📞 Voice Call',
+                'Calling ' + selectedName + '...',
+                callType === 'video'
+            );
+
+            activeCallActions.style.display = 'flex';
+
+            // Start outgoing ringback sound.
+            startRingtone('outgoing');
+
+            socket.emit('call-user', {
+                receiverId: selectedUserId,
+                callType: callType
+            });
+        }
+
+        socket.on('call-ringing', function(data) {
+            if (!activeCall || activeCall.role !== 'caller') return;
+
+            activeCall.callId = data.callId;
+
+            updateCallStatus(
+                'Ringing ' + activeCall.peerName + '...'
+            );
+        });
+
+        // ----------------------------------
+        // INCOMING CALL
+        // ----------------------------------
+
+        socket.on('incoming-call', function(data) {
+            if (activeCall) {
+                socket.emit('reject-call', {
+                    callId: data.callId
+                });
+
+                return;
+            }
+
+            activeCall = {
+                callId: data.callId,
+                peerId: String(data.callerId),
+                peerName: data.callerName,
+                callType: data.callType,
+                role: 'receiver'
+            };
+
+            showCallScreen(
+                data.callType === 'video'
+                    ? '📹 Incoming Video Call'
+                    : '📞 Incoming Voice Call',
+                (data.callerName || 'Your friend') +
+                    ' is calling you...',
+                data.callType === 'video'
+            );
+
+            incomingCallActions.style.display = 'flex';
+
+            // Start incoming ringtone.
+            startRingtone('incoming');
+        });
+
+        // ----------------------------------
+        // ACCEPT CALL
+        // ----------------------------------
+
+        acceptCallButton.addEventListener('click', function() {
+            if (!activeCall || activeCall.role !== 'receiver') return;
+
+            stopRingtone();
+
+            incomingCallActions.style.display = 'none';
+            activeCallActions.style.display = 'flex';
+
+            updateCallStatus('Accepting call...');
+
+            socket.emit('accept-call', {
+                callId: activeCall.callId
+            });
+        });
+
+        // ----------------------------------
+        // REJECT CALL
+        // ----------------------------------
+
+        rejectCallButton.addEventListener('click', function() {
+            if (!activeCall) return;
+
+            stopRingtone();
+
+            socket.emit('reject-call', {
+                callId: activeCall.callId
+            });
+
+            cleanupCall();
+        });
+
+        // ----------------------------------
+        // CALL ACCEPTED BY RECEIVER
+        // ----------------------------------
+
+        socket.on('call-accepted', function(data) {
+            if (!activeCall || activeCall.role !== 'caller') return;
+            if (data.callId !== activeCall.callId) return;
+
+            stopRingtone();
+
+            updateCallStatus('Call accepted. Connecting...');
+
+            startCallerConnection();
+        });
+
+        socket.on('call-accepted-confirmation', function(data) {
+            if (!activeCall || activeCall.role !== 'receiver') return;
+            if (data.callId !== activeCall.callId) return;
+
+            stopRingtone();
+
+            updateCallStatus('Call accepted. Connecting...');
+
+            startReceiverMedia();
+        });
+
+        // ----------------------------------
+        // WEBRTC OFFER
+        // ----------------------------------
+
+        socket.on('webrtc-offer', function(data) {
+            if (!activeCall || activeCall.role !== 'receiver') return;
+            if (data.callId !== activeCall.callId) return;
+
+            handleIncomingOffer(data);
+        });
+
+        // ----------------------------------
+        // WEBRTC ANSWER
+        // ----------------------------------
+
+        socket.on('webrtc-answer', async function(data) {
+            try {
+                if (!activeCall || activeCall.role !== 'caller') return;
+                if (data.callId !== activeCall.callId) return;
+                if (!peerConnection) return;
+
+                await peerConnection.setRemoteDescription(
+                    new RTCSessionDescription(data.answer)
+                );
+
+                await addPendingIceCandidates();
+
+                updateCallStatus('Connecting...');
+
+            } catch (error) {
+                console.error('Answer error:', error);
+            }
+        });
+
+        // ----------------------------------
+        // WEBRTC ICE CANDIDATES
+        // ----------------------------------
+
+        socket.on('webrtc-ice-candidate', async function(data) {
+            if (!activeCall || data.callId !== activeCall.callId) return;
+
+            if (
+                !peerConnection ||
+                !peerConnection.remoteDescription
+            ) {
+                pendingIceCandidates.push(data.candidate);
+                return;
+            }
+
+            try {
+                await peerConnection.addIceCandidate(
+                    new RTCIceCandidate(data.candidate)
+                );
+            } catch (error) {
+                console.error('ICE candidate error:', error);
+            }
+        });
+
+        // ----------------------------------
+        // CALL REJECTED
+        // ----------------------------------
+
+        socket.on('call-rejected', function(data) {
+            if (!activeCall) return;
+            if (data.callId && data.callId !== activeCall.callId) return;
+
+            stopRingtone();
+
+            alert('The call was rejected.');
+
+            cleanupCall();
+        });
+
+        // ----------------------------------
+        // CALL ENDED
+        // ----------------------------------
+
+        socket.on('call-ended', function(data) {
+            if (!activeCall) return;
+            if (data.callId && data.callId !== activeCall.callId) return;
+
+            stopRingtone();
+
+            alert('Call ended.');
+
+            cleanupCall();
+        });
+
+        // ----------------------------------
+        // CALL FAILED
+        // ----------------------------------
+
+        socket.on('call-failed', function(data) {
+            const errorMessage =
+                typeof data === 'string'
+                    ? data
+                    : (data && data.message) ||
+                      'Unable to make the call.';
+
+            stopRingtone();
+
+            alert(errorMessage);
+
+            cleanupCall();
+        });
+
+        // ----------------------------------
+        // END CALL BUTTON
+        // ----------------------------------
+
+        endCallButton.addEventListener('click', function() {
+            if (!activeCall) return;
+
+            const callId = activeCall.callId;
+
+            stopRingtone();
+
+            if (callId) {
+                socket.emit('end-call', {
+                    callId: callId
+                });
+            }
+
+            cleanupCall();
+        });
+
+        // ----------------------------------
+        // SOCKET CONNECTION STATUS
+        // ----------------------------------
+
+        socket.on('connect', function() {
+            console.log('Private Chat connected:', socket.id);
+        });
+
+        socket.on('disconnect', function() {
+            console.log('Private Chat disconnected.');
+
+            if (activeCall) {
+                cleanupCall();
+            }
+        });
+
+        // ----------------------------------
+        // FIRST FRIEND
+        // ----------------------------------
+
+        const firstFriend = document.querySelector('.friend');
+
+        if (firstFriend) {
+            selectFriend(firstFriend);
+        }
+    </script>
+</body>
+</html>

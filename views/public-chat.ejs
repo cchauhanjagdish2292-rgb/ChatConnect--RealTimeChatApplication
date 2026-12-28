@@ -1,0 +1,569 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatConnect - Public Chat Rooms</title>
+    <link rel="stylesheet" href="/css/public-chat.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="page-glow glow-one"></div>
+    <div class="page-glow glow-two"></div>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="/dashboard" class="logo">
+            <span class="logo-icon">💬</span>
+            <span>ChatConnect</span>
+        </a>
+
+        <nav>
+            <a href="/dashboard">⌂ Dashboard</a>
+            <a href="/public-chat" class="active">👥 Public Rooms</a>
+            <a href="/private-chat">● Private Chat</a>
+            <a href="/profile">♙ My Profile</a>
+            <a href="/logout" class="logout-link">Logout ↗</a>
+        </nav>
+    </header>
+
+    <main class="rooms-container">
+
+        <!-- ROOMS PAGE -->
+        <div id="roomsPage" class="rooms-page">
+
+            <div class="rooms-layout">
+
+                <!-- LEFT SIDEBAR -->
+                <aside class="left-sidebar">
+
+                    <section class="online-card">
+                        <div class="sidebar-heading">
+                            <span class="heading-dot"></span>
+                            <h2>Online Users</h2>
+                        </div>
+
+                        <div class="online-total">
+                            <span></span>
+                            <strong><span id="onlineCount">0</span> Online</strong>
+                        </div>
+
+                        <ul id="onlineUsersList" class="online-users-list">
+                            <li class="empty-users">Join a room to see online users.</li>
+                        </ul>
+
+                        <div class="online-note">
+                            <span>💚</span> People are connecting!
+                        </div>
+                    </section>
+
+                    <section class="community-card">
+                        <div class="community-decoration decoration-one">✦</div>
+                        <div class="community-decoration decoration-two">✧</div>
+
+                        <div class="community-icon">👑</div>
+                        <h2>ChatConnect<br>Community</h2>
+                        <p>Connect • Chat • Share</p>
+
+                        <div class="community-line"></div>
+
+                        <span class="community-message">
+                            Be a part of our happy community 💜
+                        </span>
+                    </section>
+
+                </aside>
+
+                <!-- MAIN CONTENT -->
+                <div class="main-content">
+
+                    <!-- HERO -->
+                    <section class="rooms-hero">
+
+                        <div class="hero-content">
+                            <span class="hero-tag">✨ WELCOME TO CHATCONNECT</span>
+
+                            <h1>Public <span>Chat Rooms</span></h1>
+
+                            <p>
+                                Join amazing conversations, meet new friends
+                                and chat in real-time!
+                            </p>
+
+                            <div class="search-box">
+                                <span class="search-icon">⌕</span>
+
+                                <input
+                                    type="text"
+                                    id="roomSearch"
+                                    placeholder="Search for chat rooms..."
+                                    autocomplete="off"
+                                >
+
+                                <button type="button" id="searchButton">
+                                    🔍 Search
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="hero-art">
+                            <div class="hero-art-circle"></div>
+                            <span class="hero-heart heart-one">♡</span>
+                            <span class="hero-heart heart-two">♡</span>
+                            <span class="hero-star">✦</span>
+
+                            <img src="/images/login-girl.png" alt="ChatConnect illustration">
+
+                            <div class="hero-caption">
+                                Chat More<br>Be Happy 💜
+                            </div>
+                        </div>
+
+                    </section>
+
+                    <!-- ROOM HEADING -->
+                    <div class="room-section-heading">
+                        <div>
+                            <span class="section-small">FIND YOUR PEOPLE</span>
+                            <h2>Explore Chat Rooms <span>✦</span></h2>
+                        </div>
+
+                        <span class="room-count">6 Amazing Rooms</span>
+                    </div>
+
+                    <!-- ROOM CARDS -->
+                    <section class="rooms-grid" id="roomsGrid">
+
+                        <div class="room-card gaming-card" data-room="General Chat">
+                            <div class="popular-badge">🔥 Most Popular</div>
+                            <div class="room-illustration gaming-illustration">🎮</div>
+
+                            <div class="room-card-content">
+                                <span class="room-category">COMMUNITY</span>
+                                <h2>General Chat 🌍</h2>
+                                <p>Talk about anything and everything with the community.</p>
+
+                                <span class="room-status">
+                                    <span></span> Open Room
+                                </span>
+
+                                <button type="button" onclick="joinRoom('General Chat')">
+                                    Join Room <span>→</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="room-card friend-card" data-room="Gaming Zone">
+                            <div class="room-illustration friend-illustration">🕹️</div>
+
+                            <div class="room-card-content">
+                                <span class="room-category">GAMES & FUN</span>
+                                <h2>Gaming Zone 🎮</h2>
+                                <p>Discuss your favourite games and meet gaming lovers.</p>
+
+                                <span class="room-status">
+                                    <span></span> Open Room
+                                </span>
+
+                                <button type="button" onclick="joinRoom('Gaming Zone')">
+                                    Join Room <span>→</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="room-card fun-card" data-room="Music Lounge">
+                            <div class="room-illustration fun-illustration">🎧</div>
+
+                            <div class="room-card-content">
+                                <span class="room-category">MUSIC & VIBES</span>
+                                <h2>Music Lounge 🎵</h2>
+                                <p>Share songs, discuss music and discover new favourites.</p>
+
+                                <span class="room-status">
+                                    <span></span> Open Room
+                                </span>
+
+                                <button type="button" onclick="joinRoom('Music Lounge')">
+                                    Join Room <span>→</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="room-card study-card" data-room="Technology Talk">
+                            <div class="room-illustration study-illustration">💻</div>
+
+                            <div class="room-card-content">
+                                <span class="room-category">TECH COMMUNITY</span>
+                                <h2>Technology Talk 💡</h2>
+                                <p>Explore technology, programming and exciting innovations.</p>
+
+                                <span class="room-status">
+                                    <span></span> Open Room
+                                </span>
+
+                                <button type="button" onclick="joinRoom('Technology Talk')">
+                                    Join Room <span>→</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="room-card music-card" data-room="Study Group">
+                            <div class="room-illustration music-illustration">📚</div>
+
+                            <div class="room-card-content">
+                                <span class="room-category">LEARN TOGETHER</span>
+                                <h2>Study Group 📖</h2>
+                                <p>Learn together, exchange ideas and help each other.</p>
+
+                                <span class="room-status">
+                                    <span></span> Open Room
+                                </span>
+
+                                <button type="button" onclick="joinRoom('Study Group')">
+                                    Join Room <span>→</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="room-card off-card" data-room="Friends Corner">
+                            <div class="room-illustration off-illustration">💜</div>
+
+                            <div class="room-card-content">
+                                <span class="room-category">FRIENDSHIP</span>
+                                <h2>Friends Corner 😊</h2>
+                                <p>Make new friends and enjoy friendly conversations.</p>
+
+                                <span class="room-status">
+                                    <span></span> Open Room
+                                </span>
+
+                                <button type="button" onclick="joinRoom('Friends Corner')">
+                                    Join Room <span>→</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="noRoomsFound" class="no-rooms" style="display:none;">
+                            <span>🔍</span>
+                            <h3>No Rooms Found</h3>
+                            <p>Try searching with another room name.</p>
+                        </div>
+
+                    </section>
+
+                </div>
+            </div>
+
+            <div class="rooms-footer">
+                <a href="/dashboard" class="back-dashboard">← Back to Dashboard</a>
+                <p>Made with <span>♥</span> for the ChatConnect Community</p>
+                <span class="footer-happy">Happy Chatting! 💜</span>
+            </div>
+
+        </div>
+
+        <!-- CHAT SECTION -->
+        <section id="chatSection" class="chat-section" style="display:none;">
+
+            <div class="chat-topbar">
+                <div>
+                    <span class="chat-live-tag">● LIVE CHAT ROOM</span>
+                    <h2 id="roomTitle">💬 General Chat</h2>
+                    <p>Connect and share your thoughts with everyone!</p>
+                </div>
+
+                <button type="button" class="leave-room-button" onclick="leaveRoom()">
+                    ← Back to Rooms
+                </button>
+            </div>
+
+            <div class="chat-layout">
+
+                <div class="chat-main">
+
+                    <div class="chat-message-heading">
+                        <span>💜 Conversation</span>
+                        <span class="chat-online-label">● Live</span>
+                    </div>
+
+                    <div id="messages" class="messages">
+                        <p class="welcome-message">
+                            💜 Welcome! Start your conversation here.
+                        </p>
+                    </div>
+
+                    <p id="typingIndicator" class="typing-indicator" style="display:none;"></p>
+
+                    <form id="messageForm" class="message-form">
+                        <input
+                            type="text"
+                            id="messageInput"
+                            placeholder="Type your message here..."
+                            autocomplete="off"
+                            required
+                        >
+                        <button type="submit">Send ➤</button>
+                    </form>
+
+                </div>
+
+                <aside class="chat-online-sidebar">
+                    <div class="chat-online-heading">
+                        <span>🟢</span>
+                        <h3>Online Members</h3>
+                    </div>
+
+                    <div class="chat-online-count">
+                        <strong id="chatOnlineCount">0</strong>
+                        <span>People online</span>
+                    </div>
+
+                    <ul id="chatOnlineUsersList" class="chat-online-users-list">
+                        <li>Loading users...</li>
+                    </ul>
+
+                    <div class="chat-sidebar-message">
+                        <span>💌</span>
+                        <p>Be kind, spread happiness and enjoy chatting!</p>
+                    </div>
+                </aside>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+
+    <script>
+        const socket = io();
+
+        let currentRoom = '';
+        let typingTimer;
+
+        const roomsPage = document.getElementById('roomsPage');
+        const roomsGrid = document.getElementById('roomsGrid');
+        const chatSection = document.getElementById('chatSection');
+        const roomTitle = document.getElementById('roomTitle');
+        const messages = document.getElementById('messages');
+        const messageForm = document.getElementById('messageForm');
+        const messageInput = document.getElementById('messageInput');
+        const typingIndicator = document.getElementById('typingIndicator');
+
+        const onlineUsersList = document.getElementById('onlineUsersList');
+        const onlineCount = document.getElementById('onlineCount');
+
+        const chatOnlineUsersList = document.getElementById('chatOnlineUsersList');
+        const chatOnlineCount = document.getElementById('chatOnlineCount');
+
+        const roomSearch = document.getElementById('roomSearch');
+        const searchButton = document.getElementById('searchButton');
+        const noRoomsFound = document.getElementById('noRoomsFound');
+
+        // SEARCH ROOMS
+        function searchRooms() {
+            const searchText = roomSearch.value.toLowerCase().trim();
+            const roomCards = document.querySelectorAll('.room-card');
+
+            let visibleRooms = 0;
+
+            roomCards.forEach(function(card) {
+                const roomName = card.dataset.room.toLowerCase();
+                const roomContent = card.textContent.toLowerCase();
+
+                if (roomName.includes(searchText) || roomContent.includes(searchText)) {
+                    card.style.display = 'flex';
+                    visibleRooms++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            noRoomsFound.style.display = visibleRooms === 0 ? 'block' : 'none';
+        }
+
+        roomSearch.addEventListener('input', searchRooms);
+        searchButton.addEventListener('click', searchRooms);
+
+        // DISPLAY ONLINE USERS
+        function displayOnlineUsers(users) {
+            onlineUsersList.innerHTML = '';
+            chatOnlineUsersList.innerHTML = '';
+
+            onlineCount.textContent = users.length;
+            chatOnlineCount.textContent = users.length;
+
+            if (users.length === 0) {
+                onlineUsersList.innerHTML = '<li>No users online</li>';
+                chatOnlineUsersList.innerHTML = '<li>No users online</li>';
+                return;
+            }
+
+            users.forEach(function(user) {
+                const li = document.createElement('li');
+                li.className = 'online-user-item';
+                li.textContent = '🟢 ' + user;
+
+                const chatLi = document.createElement('li');
+                chatLi.className = 'online-user-item';
+                chatLi.textContent = '🟢 ' + user;
+
+                onlineUsersList.appendChild(li);
+                chatOnlineUsersList.appendChild(chatLi);
+            });
+        }
+
+        // DISPLAY MESSAGE
+        function displayMessage(data) {
+            const messageBox = document.createElement('div');
+            messageBox.className = 'message-box';
+
+            const sender = document.createElement('strong');
+            sender.textContent = data.sender || 'User';
+
+            const messageText = document.createElement('p');
+            messageText.textContent = data.message;
+
+            const time = document.createElement('small');
+            time.textContent = data.time || '';
+
+            messageBox.appendChild(sender);
+            messageBox.appendChild(messageText);
+            messageBox.appendChild(time);
+
+            messages.appendChild(messageBox);
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        // JOIN ROOM
+        function joinRoom(roomName) {
+            currentRoom = roomName;
+
+            roomsPage.style.display = 'none';
+            chatSection.style.display = 'block';
+
+            roomTitle.textContent = '💬 ' + roomName;
+            messages.innerHTML = '<p class="welcome-message">💜 Loading conversation...</p>';
+            typingIndicator.style.display = 'none';
+
+            chatOnlineUsersList.innerHTML = '<li>Loading users...</li>';
+
+            socket.emit('join-room', roomName);
+            messageInput.focus();
+        }
+
+        // LEAVE ROOM
+        function leaveRoom() {
+            if (currentRoom) {
+                socket.emit('stop-typing');
+                socket.emit('leave-room', currentRoom);
+            }
+
+            clearTimeout(typingTimer);
+            currentRoom = '';
+
+            chatSection.style.display = 'none';
+            roomsPage.style.display = 'block';
+
+            messages.innerHTML = '';
+            typingIndicator.style.display = 'none';
+
+            onlineUsersList.innerHTML = '<li class="empty-users">Join a room to see online users.</li>';
+            onlineCount.textContent = '0';
+        }
+
+        // ONLINE USERS UPDATE
+        socket.on('online-users', function(users) {
+            if (currentRoom) {
+                displayOnlineUsers(users);
+            }
+        });
+
+        // LOAD OLD MESSAGES
+        socket.on('chat-history', function(oldMessages) {
+            if (!currentRoom) return;
+
+            messages.innerHTML = '';
+
+            if (!oldMessages || oldMessages.length === 0) {
+                messages.innerHTML =
+                    '<p class="welcome-message">💜 No messages yet. Start your conversation!</p>';
+                return;
+            }
+
+            oldMessages.forEach(function(data) {
+                displayMessage(data);
+            });
+        });
+
+        // TYPING EVENT
+        messageInput.addEventListener('input', function() {
+            if (!currentRoom) return;
+
+            if (messageInput.value.trim() === '') {
+                socket.emit('stop-typing');
+                clearTimeout(typingTimer);
+                return;
+            }
+
+            socket.emit('typing');
+            clearTimeout(typingTimer);
+
+            typingTimer = setTimeout(function() {
+                socket.emit('stop-typing');
+            }, 5000);
+        });
+
+        // SHOW WHO IS TYPING
+        socket.on('user-typing', function(data) {
+            if (!currentRoom) return;
+
+            typingIndicator.textContent =
+                data.sender + ' is typing...';
+
+            typingIndicator.style.display = 'block';
+        });
+
+        // HIDE TYPING INDICATOR
+        socket.on('user-stop-typing', function() {
+            typingIndicator.style.display = 'none';
+        });
+
+        // SEND MESSAGE
+        messageForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const message = messageInput.value.trim();
+
+            if (message === '' || currentRoom === '') {
+                return;
+            }
+
+            socket.emit('stop-typing');
+            clearTimeout(typingTimer);
+
+            socket.emit('chat-message', {
+                room: currentRoom,
+                message: message
+            });
+
+            messageInput.value = '';
+            messageInput.focus();
+        });
+
+        // RECEIVE NEW MESSAGE
+        socket.on('receive-message', function(data) {
+            if (data.room !== currentRoom) {
+                return;
+            }
+
+            displayMessage(data);
+        });
+
+    </script>
+
+</body>
+</html>
